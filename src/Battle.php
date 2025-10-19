@@ -73,7 +73,7 @@ final class Battle
         }
 
         $this->winner = $attacker;
-        if ($defender->getHealth() < $attacker->getHealth()) {
+        if ($defender->getHealth() > $attacker->getHealth()) {
             $this->winner = $defender;
         }
 

@@ -49,8 +49,8 @@ class BattleTest extends TestCase
     public function testBattleEndsWithAWinner(): void
     {
         $writer = new NullWriter();
-        $a = new MockCharacter();
-        $b = new MockCharacter();
+        $a = new MockCharacter(strength: 60, defence: 55, luck: 30);
+        $b = new MockCharacter(strength: 60, defence: 45, luck: 30);
 
         $battle = new Battle($a, $b, $writer);
         $battleReflection = new ReflectionClass($battle);
@@ -58,10 +58,17 @@ class BattleTest extends TestCase
         $winnerReflection = $battleReflection->getProperty('winner');
 
         $battle->simulate();
-        $winnerAfterBattle = $winnerReflection->getValue($battle);
 
-        self::assertTrue(isset($winnerAfterBattle));
-        self::assertTrue($winnerAfterBattle === $a || $winnerAfterBattle === $b);
+        $winner = $winnerReflection->getValue($battle);
+        $loser = $a;
+        if ($winner === $loser) {
+            $loser = $b;
+        }
+
+        self::assertTrue(isset($winner));
+        self::assertTrue($winner->getHealth() > 0);
+        self::assertTrue($winner === $a || $winner === $b);
+        self::assertTrue($winner->getHealth() > $loser->getHealth());
     }
 
     public function testEventsAreWritten(): void

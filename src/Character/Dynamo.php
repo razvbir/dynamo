@@ -30,7 +30,7 @@ final class Dynamo extends Character
     private Modifier $modifier;
 
     /** @var \Skill\Skill[] */
-    private array $attakingSkills = [];
+    private array $attackingSkills = [];
     /** @var \Skill\Skill[] */
     private array $defendingSkills = [];
     /** @var \Skill\Skill[] */
@@ -42,7 +42,7 @@ final class Dynamo extends Character
 
         $this->modifier = Modifier::default();
 
-        $this->attakingSkills = [
+        $this->attackingSkills = [
             new RapidStrike,
         ];
         $this->defendingSkills = [
@@ -92,7 +92,7 @@ final class Dynamo extends Character
     protected function attack(Character $defender): int
     {
         $this->usedSkills = [];
-        foreach ($this->attakingSkills as $skill) {
+        foreach ($this->attackingSkills as $skill) {
             if ($skill->happens()) {
                 $this->modifier = $skill->apply($this->modifier);
                 $this->usedSkills[] = $skill;

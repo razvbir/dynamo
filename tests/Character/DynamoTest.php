@@ -9,6 +9,9 @@ use ReflectionAttribute;
 use ReflectionClass;
 use Skill\MagicShield;
 use Skill\RapidStrike;
+use Test\Character\MockCharacter;
+use Test\Skill\StubRapidStrike;
+use Test\Skill\StubMagicShield;
 use Test\TestCase;
 
 class DynamoTest extends TestCase
@@ -23,7 +26,7 @@ class DynamoTest extends TestCase
         $dynamo = new Dynamo();
         $dynamoReflection = new ReflectionClass($dynamo);
 
-        $attackingSkills = $dynamoReflection->getProperty('attakingSkills')->getValue($dynamo);
+        $attackingSkills = $dynamoReflection->getProperty('attackingSkills')->getValue($dynamo);
         self::assertTrue($attackingSkills[0] instanceof RapidStrike);
     }
 
@@ -56,5 +59,35 @@ class DynamoTest extends TestCase
         self::assertTrue(
             array_filter($attributes, fn (ReflectionAttribute $a): bool => $a->getName() === 'Override') !== []
         );
+    }
+
+    public function testCanUseRapidStrike(): void
+    {
+        $dynamo = new Dynamo();
+        $mockCharacter = new MockCharacter(defence: 50);
+        $rapidStrike = new StubRapidStrike();
+
+        $dynamoReflection = new ReflectionClass($dynamo);
+        $dynamoReflection->getProperty('attackingSkills')->setValue($dynamo, [$rapidStrike]);
+
+        $attack = $dynamoReflection->getMethod('attack');
+        $attack->invoke($dynamo, $mockCharacter);
+
+        self::assertTrue(in_array($rapidStrike, $dynamo->getUsedSkills(), true));
+    }
+
+    public function testCanUseMagicShield(): void
+    {
+        $dynamo = new Dynamo();
+        $mockCharacter = new MockCharacter(defence: 50);
+        $magicShield = new StubMagicShield();
+
+        $dynamoReflection = new ReflectionClass($dynamo);
+        $dynamoReflection->getProperty('attackingSkills')->setValue($dynamo, [$magicShield]);
+
+        $attack = $dynamoReflection->getMethod('attack');
+        $attack->invoke($dynamo, $mockCharacter);
+
+        self::assertTrue(in_array($magicShield, $dynamo->getUsedSkills(), true));
     }
 }
