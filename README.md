@@ -1,5 +1,7 @@
 # Dynamo
 
+![UML Diagram](diagram.png)
+
 ## Running from the CLI
 
 I tested this only on Linux with PHP 8.4.13, feel free to use docker for any other operating system.
