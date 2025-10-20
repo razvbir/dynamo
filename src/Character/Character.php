@@ -55,7 +55,12 @@ abstract class Character
     {
         return sprintf(
             '%s (health: %d, strength: %d, defence: %d, speed: %d, luck: %d%%)',
-            $this->name(), $this->health, $this->strength, $this->defence, $this->speed, $this->luck
+            $this->name(),
+            $this->health,
+            $this->strength,
+            $this->defence,
+            $this->speed,
+            $this->luck
         );
     }
 

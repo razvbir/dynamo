@@ -43,10 +43,10 @@ final class Dynamo extends Character
         $this->modifier = Modifier::default();
 
         $this->attackingSkills = [
-            new RapidStrike,
+            new RapidStrike(),
         ];
         $this->defendingSkills = [
-            new MagicShield,
+            new MagicShield(),
         ];
     }
 

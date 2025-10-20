@@ -9,7 +9,8 @@ final readonly class Modifier
     public function __construct(
         public int $strikes,
         public int $damageResistance,
-    ) {}
+    ) {
+    }
 
     public static function default(): self
     {
